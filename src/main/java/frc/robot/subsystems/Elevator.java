@@ -51,7 +51,7 @@ public class Elevator extends SubsystemBase {
 	{
 		START(0),
 		TRANSITION(0),
-		CONESCORE(83),
+		CONESCORE(60),
 		CUBESCORE(166),
 		CONEINTAKE(0),
 		CUBEINTAKE(110);

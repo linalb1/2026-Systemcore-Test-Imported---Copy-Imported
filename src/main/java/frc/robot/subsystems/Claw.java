@@ -45,7 +45,7 @@ public class Claw extends SubsystemBase {
 		CUBEINTAKEBACK(-45),
 		CONEINTAKEFRONT(-55),
 		CONEINTAKEBACK(55),
-		CUBESCORE(-102),
+		CUBESCORE(0),
 		CONESCORE(-45);
 
 		public double position;

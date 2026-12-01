@@ -39,13 +39,7 @@ public class RobotContainer {
 	private static final GenericHID demoBoard = new GenericHID(2);
 	private static final Joystick joystick = new Joystick(2);
 
-    // The driver's controller
     public static final CommandXboxController m_cont0 = new CommandXboxController(0);
-	
-
-    private final static double defaultSpeed = 0.8;
-	private final static double slowSpeed = 0.2;
-	private static double speedMod = defaultSpeed;
 
 	public static Trigger inputless = new Trigger(()->
 		!(demoBoard.getRawButton(1)||
@@ -59,16 +53,23 @@ public class RobotContainer {
 	public static Trigger cube = cone.negate();
 	
 
-	public static Trigger cubeIntakeBack = cube.and(new Trigger(()->demoBoard.getRawButton(2)));
-	public static Trigger cubeScoreState = cube.and(new Trigger(()->demoBoard.getRawButton(3)));
-	//public static Trigger coneIntakeBack = cone.and(new Trigger(()->demoBoard.getRawButton(1)));
-	public static Trigger coneScoreState =  cone.and(new Trigger(()->demoBoard.getRawButton(1)));
+	public static Trigger cubeIntakeBack = new Trigger(()->demoBoard.getRawButton(2));
+	public static Trigger cubeScoreState = new Trigger(()->demoBoard.getRawButton(3));
+	public static Trigger coneScoreState =  new Trigger(()->demoBoard.getRawButton(1));
+
+
+
 	// public static Trigger intake = new Trigger
 	// public static Trigger outtake = 
 
 	
 
 
+	
+
+    private final static double defaultSpeed = 0.8;
+	private final static double slowSpeed = 0.2;
+	private static double speedMod = defaultSpeed;
     // public static Trigger scoreCone = m_cont0.leftBumper().and(cone).and(slow);
     // public static Trigger scoreCube = m_cont0.a().and(cube);
 
@@ -107,6 +108,7 @@ public class RobotContainer {
      */   
     private void configureButtonBindings() {
         m_cont0.start().onTrue(new InstantCommand(() -> {m_driveSubsystem.zeroHeading();}));
+		new Trigger(()->demoBoard.getRawButton(9)).onTrue(new InstantCommand(() -> {m_driveSubsystem.zeroHeading();}));
 		m_cont0.back().onTrue(new InstantCommand(()->{m_elevator.transitionState();m_pivot.startState();m_claw.transitionState();}));
         // y is for cone
 
