@@ -88,7 +88,7 @@ public final class Constants
 
 		// Drive motor configuration
 		public static final int driveMotorCurrentLimit = 50;
-		public static final double wheelRadiusMeters = Units.inchesToMeters(1.5);
+		public static final double wheelRadiusMeters = Units.inchesToMeters(2);
 		public static final double driveMotorReduction = 7.03; 
 		//r1 7.03
 		//r2 6.03
@@ -116,7 +116,7 @@ public final class Constants
 		// Turn motor configuration
 		public static final boolean turnInverted = false;
 		public static final int turnMotorCurrentLimit = 20;
-		public static final double turnMotorReduction = 26; //9424.0 / 203.0
+		public static final double turnMotorReduction = 9424.0 / 203.0; // 26
 		public static final DCMotor turnGearbox = DCMotor.getNeoVortex(1);
 
 		// Turn encoder configuration
