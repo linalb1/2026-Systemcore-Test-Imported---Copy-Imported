@@ -4,153 +4,149 @@
 
 package frc.robot;
 
-import edu.wpi.first.math.Matrix;
-import edu.wpi.first.math.VecBuilder;
+import edu.wpi.first.math.geometry.Rotation2d;
 import edu.wpi.first.math.geometry.Translation2d;
-import edu.wpi.first.math.kinematics.SwerveDriveKinematics;
-import edu.wpi.first.math.numbers.N1;
-import edu.wpi.first.math.numbers.N3;
-import edu.wpi.first.math.trajectory.TrapezoidProfile;
+import edu.wpi.first.math.system.plant.DCMotor;
 import edu.wpi.first.math.util.Units;
+import edu.wpi.first.wpilibj.RobotBase;
 
-/**
- * The Constants class provides a convenient place for teams to hold robot-wide
- * numerical or boolean
- * constants. This class should not be used for any other purpose. All constants
- * should be declared
- * globally (i.e. public static). Do not put anything functional in this class.
- *
- * <p>
- * It is advised to statically import this class (or one of its inner classes)
- * wherever the
- * constants are needed, to reduce verbosity.
- */
-public final class Constants {
-  public static final class Ports
-  {
-    public static final int frontLeftDrive = 1;
-    public static final int frontLeftTurn = 2;
+import com.pathplanner.lib.config.ModuleConfig;
+import com.pathplanner.lib.config.RobotConfig;
 
-    public static final int frontRightDrive = 4;
-    public static final int frontRightTurn = 3;
 
-    public static final int backLeftDrive = 8;
-    public static final int backLeftTurn = 7;
+public final class Constants 
+{
+	public static final Mode simMode = Mode.SIM;
+	public static final Mode currentMode = RobotBase.isReal() ? Mode.REAL : simMode;
 
-    public static final int backRightDrive = 6;
-    public static final int backRightTurn = 5;
+	public static enum Mode {
+		/** Running on a real robot. */
+		REAL,
 
-    public static final int pivotL = 10;
-    public static final int pivotR = 9;
+		/** Running a physics simulator. */
+		SIM,
 
-    public static final int elevatorL = 11;
-    public static final int elevatorR = 12;
+		/** Replaying from a log file. */
+		REPLAY
+	}
 
-    public static final int tilt = 13;
-    public static final int claw = 14;
-  }
 
-  public static final class DriveConstants {
-    public static final int kFrontLeftDrivingCanId = Ports.frontLeftDrive;
-    public static final int kFrontLeftTurningCanId = Ports.frontLeftTurn;
-    
-    public static final int kFrontRightDrivingCanId = Ports.frontRightDrive;
-    public static final int kFrontRightTurningCanId = Ports.frontRightTurn;
-  
-    public static final int kBackLeftDrivingCanId = Ports.backLeftDrive;
-    public static final int kBackLeftTurningCanId = Ports.backLeftTurn;
-    
-    public static final int kBackRightDrivingCanId = Ports.backRightDrive;
-    public static final int kBackRightTurningCanId = Ports.backRightTurn;
+	public static final class Ports
+	{
+		public static final int frontLeftDrive = 1;
+		public static final int frontLeftTurn = 2;
+		public static final int frontRightDrive = 4;
+		public static final int frontRightTurn = 3;
 
-    // Driving Parameters - Note that these are not the maximum capable speeds of
-    // the robot, rather the allowed maximum speeds
-    public static final double kMaxSpeedMetersPerSecond = 4.8;
-    public static final double kMaxAngularSpeed = 2 * Math.PI; // radians per second
+		public static final int backLeftDrive = 8;
+		public static final int backLeftTurn = 7;
+		public static final int backRightDrive = 6;
+		public static final int backRightTurn = 5;
 
-    // Chassis configuration
-    public static final double kTrackWidth = Units.inchesToMeters(27.0);
-    // Distance between centers of right and left wheels on robot
-    public static final double kWheelBase = Units.inchesToMeters(27.0);
-    // Distance between front and back wheels on robot
-    public static final SwerveDriveKinematics kDriveKinematics = new SwerveDriveKinematics(
-        new Translation2d(kWheelBase / 2, kTrackWidth / 2),
-        new Translation2d(kWheelBase / 2, -kTrackWidth / 2),
-        new Translation2d(-kWheelBase / 2, kTrackWidth / 2),
-        new Translation2d(-kWheelBase / 2, -kTrackWidth / 2));
+		public static final int pivotL = 10;
+		public static final int pivotR = 9;
 
-    // Angular offsets of the modules relative to the chassis in radians
-    private static final double kEasySwerveAngularOffsetCompensation = Math.PI / 4;
-    public static final double kFrontLeftChassisAngularOffset = (-Math.PI / 2) + kEasySwerveAngularOffsetCompensation;
-    public static final double kFrontRightChassisAngularOffset = 0 + kEasySwerveAngularOffsetCompensation;
-    public static final double kRearLeftChassisAngularOffset = Math.PI + kEasySwerveAngularOffsetCompensation;
-    public static final double kRearRightChassisAngularOffset = (Math.PI / 2) + kEasySwerveAngularOffsetCompensation;
+		public static final int elevatorL = 11;
+		public static final int elevatorR = 12;
 
-    // The EasySwerve module allows installation of the motors either on top or bottom of the module.
-    // These constants configure the location of the motors. The default configuration is with both
-    // motors on the bottom of the module.
-    public static final boolean kFrontLeftDrivingMotorOnBottom = true;
-    public static final boolean kRearLeftDrivingMotorOnBottom = true;
-    public static final boolean kFrontRightDrivingMotorOnBottom = true;
-    public static final boolean kRearRightDrivingMotorOnBottom = true;
+		public static final int tilt = 13;
+		public static final int claw = 14;
+	}
 
-    public static final boolean kFrontLeftTurningMotorOnBottom = true;
-    public static final boolean kRearLeftTurningMotorOnBottom = true;
-    public static final boolean kFrontRightTurningMotorOnBottom = true;
-    public static final boolean kRearRightTurningMotorOnBottom = true;
+	public class DriveConstants {
+		public static final double maxSpeedMetersPerSec = 4.8;
+		public static final double odometryFrequency = 100.0; // Hz
+		public static final double trackWidth = Units.inchesToMeters(26.5);
+		public static final double wheelBase = Units.inchesToMeters(26.5);
+		public static final double driveBaseRadius = Math.hypot(trackWidth / 2.0, wheelBase / 2.0);
+		public static final Translation2d[] moduleTranslations =
+			new Translation2d[] {
+				new Translation2d(trackWidth / 2.0, wheelBase / 2.0),
+				new Translation2d(trackWidth / 2.0, -wheelBase / 2.0),
+				new Translation2d(-trackWidth / 2.0, wheelBase / 2.0),
+				new Translation2d(-trackWidth / 2.0, -wheelBase / 2.0)
+			};
 
-    public static final boolean kGyroReversed = false;
-  }
+		// Zeroed rotation values for each module, see setup instructions
+		public static final Rotation2d frontLeftZeroRotation = new Rotation2d(0.0);
+		public static final Rotation2d frontRightZeroRotation = new Rotation2d(0.0);
+		public static final Rotation2d backLeftZeroRotation = new Rotation2d(0.0);
+		public static final Rotation2d backRightZeroRotation = new Rotation2d(0.0);
 
-  public static final class ModuleConstants {
-    // The EasySwerve module can only be configured with one pinion gears: 12T.
-    public static final int kDrivingMotorPinionTeeth = 12;
+	// Device CAN IDs
+		public static final int pigeonCanId = 22;
 
-    // Calculations required for driving motor conversion factors and feed forward
-    public static final double kDrivingMotorFreeSpeedRps = NeoMotorConstants.kFreeSpeedRpm / 60;
-    public static final double kWheelDiameterMeters = Units.inchesToMeters(4);
-    public static final double kWheelCircumferenceMeters = kWheelDiameterMeters * Math.PI;
-    // 45 teeth on the wheel's bevel gear, 30 teeth on the first-stage spur gear,
-    // 15 teeth on the bevel pinion
-    public static final double kDrivingWheelBevelGearTeeth = 45.0;
-    public static final double kDrivingWheelFirstStageSpurGearTeeth = 30.0;
-    public static final double kDrivingMotorBevelPinionTeeth = 15.0;
-    public static final double kDrivingMotorReduction = (kDrivingWheelBevelGearTeeth * kDrivingWheelFirstStageSpurGearTeeth)
-        / (kDrivingMotorPinionTeeth * kDrivingMotorBevelPinionTeeth);
-    public static final double kDriveWheelFreeSpeedRps = (kDrivingMotorFreeSpeedRps * kWheelCircumferenceMeters)
-        / kDrivingMotorReduction;
-  }
+		public static final int frontLeftDriveCanId = 1;
+		public static final int frontLeftTurnCanId = 2;
+		public static final int frontRightDriveCanId = 4;
+		public static final int frontRightTurnCanId = 3;
 
-  public static final class OIConstants {
-    public static final int kDriverControllerPort = 0;
-    public static final double kDriveDeadband = 0.07;
-  }
+		public static final int backLeftDriveCanId = 8;
+		public static final int backLeftTurnCanId = 7;
+		public static final int backRightDriveCanId = 6;
+		public static final int backRightTurnCanId = 5;
 
-  public static final class AutoConstants {
-    public static final double kMaxSpeedMetersPerSecond = 3;
-    public static final double kMaxAccelerationMetersPerSecondSquared = 3;
-    public static final double kMaxAngularSpeedRadiansPerSecond = Math.PI;
-    public static final double kMaxAngularSpeedRadiansPerSecondSquared = Math.PI;
+		// Drive motor configuration
+		public static final int driveMotorCurrentLimit = 50;
+		public static final double wheelRadiusMeters = Units.inchesToMeters(1.5);
+		public static final double driveMotorReduction = 7.03; 
+		//r1 7.03
+		//r2 6.03
+		//r3 5.27
+		public static final DCMotor driveGearbox = DCMotor.getNeoVortex(1);
 
-    public static final double kPXController = 1;
-    public static final double kPYController = 1;
-    public static final double kPThetaController = 1;
+		// Drive encoder configuration
+		public static final double driveEncoderPositionFactor =
+			2 * Math.PI / driveMotorReduction; // Rotor Rotations ->
+		// Wheel Radians
+		public static final double driveEncoderVelocityFactor =
+			(2 * Math.PI) / 60.0 / driveMotorReduction; // Rotor RPM ->
+		// Wheel Rad/Sec
 
-    // Constraint for the motion profiled robot angle controller
-    public static final TrapezoidProfile.Constraints kThetaControllerConstraints = new TrapezoidProfile.Constraints(
-        kMaxAngularSpeedRadiansPerSecond, kMaxAngularSpeedRadiansPerSecondSquared);
-  }
+		// Drive PID configuration
+		public static final double driveKp = 0.0;
+		public static final double driveKd = 0.0;
+		public static final double driveKs = 0.0;
+		public static final double driveKv = 0.1;
+		public static final double driveSimP = 0.05;
+		public static final double driveSimD = 0.0;
+		public static final double driveSimKs = 0.0;
+		public static final double driveSimKv = 0.0789;
 
-  public static final class NeoMotorConstants {
-    public static final double kFreeSpeedRpm = 5676;
-  }
+		// Turn motor configuration
+		public static final boolean turnInverted = false;
+		public static final int turnMotorCurrentLimit = 20;
+		public static final double turnMotorReduction = 26; //9424.0 / 203.0
+		public static final DCMotor turnGearbox = DCMotor.getNeoVortex(1);
 
-  	public static final class LimelightConstants {
-		public static final String kLeftName = "limelight-l";
-		public static final String kRightName = "limelight-r";
-		public static final String[] kCameraNames = {kLeftName,kRightName};
+		// Turn encoder configuration
+		public static final boolean turnEncoderInverted = true;
+		public static final double turnEncoderPositionFactor = 2 * Math.PI; // Rotations -> Radians
+		public static final double turnEncoderVelocityFactor = (2 * Math.PI) / 60.0; // RPM -> Rad/Sec
 
-		public static final Matrix<N3, N1> m_stateStdDevs = VecBuilder.fill(0.15, 0.15, 0.00001); // TODO
-		public static final Matrix<N3, N1> m_visionStdDevs = VecBuilder.fill(.7, .7, 999999); // TODO
+		// Turn PID configuration
+		public static final double turnKp = 2.0;
+		public static final double turnKd = 0.0;
+		public static final double turnSimP = 8.0;
+		public static final double turnSimD = 0.0;
+		public static final double turnPIDMinInput = 0; // Radians
+		public static final double turnPIDMaxInput = 2 * Math.PI; // Radians
+
+		// PathPlanner configuration
+		public static final double robotMassKg = 48.813;
+		public static final double robotMOI = 4.39;
+		public static final double wheelCOF = 1.2;
+		public static final RobotConfig ppConfig =
+			new RobotConfig(
+				robotMassKg,
+				robotMOI,
+				new ModuleConfig(
+					wheelRadiusMeters,
+					maxSpeedMetersPerSec,
+					wheelCOF,
+					driveGearbox.withReduction(driveMotorReduction),
+					driveMotorCurrentLimit,
+					1),
+				moduleTranslations);
 	}
 }

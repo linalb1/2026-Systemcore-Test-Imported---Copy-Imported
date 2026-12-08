@@ -1,83 +1,47 @@
-// package frc.robot.subsystems.drive;
+// Copyright (c) 2021-2026 Littleton Robotics
+// http://github.com/Mechanical-Advantage
+//
+// Use of this source code is governed by a BSD
+// license that can be found in the LICENSE file
+// at the root directory of this project.
 
-// import org.littletonrobotics.junction.AutoLog;
+package frc.robot.subsystems.drive;
 
-// import edu.wpi.first.math.geometry.Rotation2d;
-// import edu.wpi.first.math.kinematics.SwerveModuleState;
+import edu.wpi.first.math.geometry.Rotation2d;
+import org.littletonrobotics.junction.AutoLog;
 
-// /** Interface to define common swerve module input/output functionality. */
-// public interface ModuleIO {
-//   @AutoLog
-//   public static class ModuleIOInputs {
-//     public double drivePosition = 0.0;
-//     public double driveVelocity = 0.0;
-//     public double driveAppliedVolts = 0.0;
-//     public double driveCurrentAmps = 0.0;
-//     public double driveTemperature = 0.0;
-//     public boolean driveConnected = false;
+public interface ModuleIO {
+  @AutoLog
+  public static class ModuleIOInputs {
+    public boolean driveConnected = false;
+    public double drivePositionRad = 0.0;
+    public double driveVelocityRadPerSec = 0.0;
+    public double driveAppliedVolts = 0.0;
+    public double driveCurrentAmps = 0.0;
 
-//     public double turnPosition = 0.0;
-//     public double turnAngularVelocity = 0.0;
-//     public double turnAppliedVolts = 0.0;
-//     public double turnCurrentAmps = 0.0;
-//     public double turnTemperature = 0.0;
-//     public boolean turnConnected = false;
+    public boolean turnConnected = false;
+    public Rotation2d turnPosition = Rotation2d.kZero;
+    public double turnVelocityRadPerSec = 0.0;
+    public double turnAppliedVolts = 0.0;
+    public double turnCurrentAmps = 0.0;
 
-    
-//     public double[] odometryTimestamps = new double[] {};
-//     public double[] odometryDrivePositionsRad = new double[] {};
-//     public Rotation2d[] odometryTurnPositions = new Rotation2d[] {};
-//   }
+    public double[] odometryTimestamps = new double[] {};
+    public double[] odometryDrivePositionsRad = new double[] {};
+    public Rotation2d[] odometryTurnPositions = new Rotation2d[] {};
+  }
 
-//   /**
-//    * Updates the system with new inputs from the module.
-//    *
-//    * @param inputs The new inputs.
-//    */
-//   public default void updateInputs(ModuleIOInputs inputs) {}
+  /** Updates the set of loggable inputs. */
+  public default void updateInputs(ModuleIOInputs inputs) {}
 
-//   /**
-//    * Sets the target drive velocity and acceleration for the module.
-//    *
-//    * @param velocity target drive velocity in m/s.
-//    * @param acceleration target drive acceleration in m/s^2.
-//    */
-//   public default void setDriveState(double velocity, double acceleration) {}
+  /** Run the drive motor at the specified open loop value. */
+  public default void setDriveOpenLoop(double output) {}
 
-//   /**
-//    * Sets the target turn position and velocity for the module.
-//    *
-//    * @param rotation target turn position in radians.
-//    * @param angularVelocity target turn velocity in radians per second.
-//    */
-//   public default void setTurnState(double rotation, double angularVelocity) {}
+  /** Run the turn motor at the specified open loop value. */
+  public default void setTurnOpenLoop(double output) {}
 
-//   /**
-//    * Sets the drive output to a voltage.
-//    *
-//    * @param voltage The output voltage.
-//    */
-//   public default void setDriveOpenLoop(double voltage) {}
+  /** Run the drive motor at the specified velocity. */
+  public default void setDriveVelocity(double velocityRadPerSec) {}
 
-//   /**
-//    * Sets the turn output to a voltage.
-//    *
-//    * @param voltage The output voltage.
-//    */
-//   public default void setTurnOpenLoop(double voltage) {}
-
-//   /**
-//    * Set the current limit for the drive motors
-//    *
-//    * @param currentLimit The current limit in amps
-//    */
-//   public default void setDriveCurrentLimit(int currentLimit) {}
-
-//   public default void setDriveVelocity(double velocityRadPerSec){}
-
-//   public default void setTurnPosition(Rotation2d rotation){}
-
-//   public default void setDesiredState(SwerveModuleState desiredState){}
-
-//   //void resetEncoders();
-// }
+  /** Run the turn motor to the specified rotation. */
+  public default void setTurnPosition(Rotation2d rotation) {}
+}
