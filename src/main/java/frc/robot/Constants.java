@@ -68,19 +68,19 @@ public final class Constants
 			};
 
 		// Zeroed rotation values for each module, see setup instructions
-		public static final Rotation2d frontLeftZeroRotation = new Rotation2d(0.0);
-		public static final Rotation2d frontRightZeroRotation = new Rotation2d(0.0);
-		public static final Rotation2d backLeftZeroRotation = new Rotation2d(0.0);
-		public static final Rotation2d backRightZeroRotation = new Rotation2d(0.0);
+		public static final Rotation2d frontLeftZeroRotation = new Rotation2d(-Math.PI/4);
+		public static final Rotation2d frontRightZeroRotation = new Rotation2d(Math.PI/4);
+		public static final Rotation2d backLeftZeroRotation = new Rotation2d(5*Math.PI/4);
+		public static final Rotation2d backRightZeroRotation = new Rotation2d(3*Math.PI/4);
 
 	// Device CAN IDs
 		public static final int pigeonCanId = 22;
 
 		public static final int frontLeftDriveCanId = 1;
 		public static final int frontLeftTurnCanId = 2;
+		
 		public static final int frontRightDriveCanId = 4;
 		public static final int frontRightTurnCanId = 3;
-
 		public static final int backLeftDriveCanId = 8;
 		public static final int backLeftTurnCanId = 7;
 		public static final int backRightDriveCanId = 6;
@@ -89,7 +89,7 @@ public final class Constants
 		// Drive motor configuration
 		public static final int driveMotorCurrentLimit = 50;
 		public static final double wheelRadiusMeters = Units.inchesToMeters(2);
-		public static final double driveMotorReduction = 7.03; 
+		public static final double driveMotorReduction = 6.03; 
 		//r1 7.03
 		//r2 6.03
 		//r3 5.27
@@ -120,12 +120,12 @@ public final class Constants
 		public static final DCMotor turnGearbox = DCMotor.getNeoVortex(1);
 
 		// Turn encoder configuration
-		public static final boolean turnEncoderInverted = true;
+		public static final boolean turnEncoderInverted = false;
 		public static final double turnEncoderPositionFactor = 2 * Math.PI; // Rotations -> Radians
 		public static final double turnEncoderVelocityFactor = (2 * Math.PI) / 60.0; // RPM -> Rad/Sec
 
 		// Turn PID configuration
-		public static final double turnKp = 2.0;
+		public static final double turnKp = 1.5;
 		public static final double turnKd = 0.0;
 		public static final double turnSimP = 8.0;
 		public static final double turnSimD = 0.0;
